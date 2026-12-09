@@ -22,6 +22,12 @@ import javafx.scene.media.Media;
 import javafx.scene.media.MediaPlayer;
 
 public class tool {
+    // Where task records are saved. When running from the installed app (jpackage sets
+    // "jpackage.app-path"), use %APPDATA%\TimeTrace\data because the install folder may not
+    // be writable. When running from the IDE, keep using the project's data/ folder.
+    public static final String DATA_DIR = (System.getProperty("jpackage.app-path") != null && System.getenv("APPDATA") != null)
+            ? System.getenv("APPDATA") + File.separator + "TimeTrace" + File.separator + "data" + File.separator
+            : "data/";
     public static boolean isNonNegativeNumber(String str) {
         if (str == null || str.isEmpty()) {
             return false;
@@ -44,7 +50,7 @@ public class tool {
 
     public static ArrayList<String> getTask(String file_name){
         ArrayList<String> result = new ArrayList<>();
-        try (BufferedReader br = new BufferedReader(new FileReader("data/" + file_name + ".txt"))) {
+        try (BufferedReader br = new BufferedReader(new FileReader(DATA_DIR + file_name + ".txt"))) {
             String line;
             while ((line = br.readLine()) != null) {
                 result.add(line);
@@ -61,7 +67,7 @@ public class tool {
     public static void addTask(taskInfo newTask){
         try {
             String start_time = newTask.getStartTime().replace(":", "-");
-            File file = new File("data/" + newTask.getDate() + "-" + start_time + ".txt");
+            File file = new File(DATA_DIR + newTask.getDate() + "-" + start_time + ".txt");
             try (FileWriter fw = new FileWriter(file, true);
                 PrintWriter pw = new PrintWriter(fw)) {
                 pw.print(newTask.toString());
@@ -196,7 +202,7 @@ public class tool {
     }
 
     public static List<String> readFileLines(String filename) {
-        String folderPath = "data/"; 
+        String folderPath = DATA_DIR; 
         
         Path path = Paths.get(folderPath + filename);
         
@@ -213,7 +219,7 @@ public class tool {
         ArrayList<ArrayList<String>> allFilesData = new ArrayList<>();
         
         String todayStr = date;
-        Path folderPath = Paths.get("data/");
+        Path folderPath = Paths.get(DATA_DIR);
         ArrayList<ArrayList<String>> timebar_data = new ArrayList<>();
 
 
