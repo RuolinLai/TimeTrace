@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.text.Font?>
@@ -47,6 +48,16 @@
             <Font name="System" size="32.0" />
          </font>
       </Label>
+      <Label contentDisplay="CENTER" layoutX="48.0" layoutY="278.0" prefHeight="86.0" prefWidth="390.0" text="Groq API key: " textFill="#4c4d82">
+         <font>
+            <Font name="System" size="32.0" />
+         </font>
+      </Label>
+      <PasswordField fx:id="input_apiKey" layoutX="493.0" layoutY="294.0" prefHeight="54.0" prefWidth="330.0" promptText="paste your key here" styleClass="text-field" stylesheets="@../css/textField.css">
+         <font>
+            <Font size="18.0" />
+         </font>
+      </PasswordField>
       <Label fx:id="success_label" alignment="CENTER" layoutX="9.0" layoutY="512.0" prefHeight="73.0" prefWidth="862.0" text="Successfully saved!" textFill="#57de5f" visible="false">
          <font>
             <Font name="System" size="33.0" />

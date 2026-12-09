@@ -3,6 +3,7 @@ package TimeTrace;
 import javafx.animation.PauseTransition;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
+import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
 import javafx.util.Duration;
 
@@ -19,9 +20,13 @@ public class settingController {
     @FXML
     private TextField input_volume;
 
+    @FXML
+    private PasswordField input_apiKey;
+
     public void load(){
         input_checkInterval.setText(String.valueOf(publicVariables.getReminderTimeInterval()));
         input_volume.setText(String.valueOf(publicVariables.getVolume() * 100));
+        input_apiKey.setText(AiService.getApiKey());
         
         if (success_label != null) {
             success_label.setVisible(false);
@@ -38,7 +43,12 @@ public class settingController {
         });
 
         input_checkInterval.setOnAction(event -> handleTimeInterval());
+        input_apiKey.textProperty().addListener((observable, oldValue, newValue) -> {
+            hideErrorIfNotEmpty(newValue);
+        });
+
         input_volume.setOnAction(event -> handleVolume());
+        input_apiKey.setOnAction(event -> handleApiKey());
     }
 
     private void handleTimeInterval() {
@@ -66,6 +76,20 @@ public class settingController {
             showSuccessMessage();
         } else {
             errorLabel.setText("The volume has to be a non-negative number!");
+            errorLabel.setManaged(true);
+            errorLabel.setVisible(true);
+        }
+    }
+
+    private void handleApiKey() {
+        String key = input_apiKey.getText().trim();
+
+        if (!key.isEmpty()) {
+            AiService.setApiKey(key);
+
+            showSuccessMessage();
+        } else {
+            errorLabel.setText("The API key cannot be blank!");
             errorLabel.setManaged(true);
             errorLabel.setVisible(true);
         }
