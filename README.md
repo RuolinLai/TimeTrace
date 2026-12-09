@@ -2,20 +2,6 @@
 
 TimeTrace is a desktop time-tracking app that records how you spend time on your tasks and turns that data into charts. It helps you understand where your time has gone, stay aware of distractions, and improve your focus.
 
-## Screenshots
-
-| Home | Task timer | Task done |
-|---|---|---|
-| ![Home](screenshot/menu.png) | ![Task timer](screenshot/timer.png) | ![Task done](screenshot/task-done.png) |
-
-| Analysis: daily records | Analysis: distracted time | Analysis: time distribution |
-|---|---|---|
-| ![Analysis: daily records](screenshot/analysis1.png) | ![Analysis: distracted time](screenshot/analysis2.png) | ![Analysis: time distribution](screenshot/analysis3.png) |
-
-| AI chat | Setting |
-|---|---|
-| ![AI chat](screenshot/ai-chat.png) | ![Setting](screenshot/setting.png) |
-
 ## Download
 
 Get the latest Windows installer, `TimeTrace-Setup-<version>.exe`, from the [Releases](https://github.com/RuolinLai/TimeTrace/releases) page.
@@ -27,14 +13,18 @@ Windows SmartScreen may say "Windows protected your PC" because the installer is
 
 ## Features
 
-### Create Task Session
-Create a new task session by entering:
+### Home & Create Task Session
+The Home page shows today's work: each task's name, total time spent, and focus rate. Press **Start to Work!** to create a new task session by entering:
 
 - Task name
 - Expected time to finish the task
 
+![Home page](screenshot/menu.png)
+
 ### Task Timer
-While a task is running, TimeTrace helps you stay accountable.
+While a task is running, TimeTrace shows a small timer window with the task name, elapsed time, and start time, and helps you stay accountable.
+
+<img src="screenshot/timer.png" alt="Task timer" width="280">
 
 #### Reminder
 Every `n` minutes, TimeTrace checks in to ask whether you are still working. If you are not, it asks what you are doing instead. The interval `n` can be changed in **Setting**.
@@ -45,25 +35,40 @@ The **Mark** button tells TimeTrace that you are going to do something else. It 
 #### Done
 The **Done** button ends the task and opens the **Task Done** scene, which shows:
 
-- Total time spent on the task
-- Total distracted / not-working time
+- Total time spent on the task, compared with the expected time
+- Total distracted / not-working time and how many times you were distracted
 - Focus rate
 - Time distribution for the task
 
-### Task Records & Visualization
-Review your history to see your habits over time, as:
+![Task Done scene](screenshot/task-done.png)
 
-- Pie charts
-- Bar charts
-- Grids / tables
+### Analysis
+The **Analysis** page lets you review your history to see your habits over time.
+
+#### Daily records
+Pick a date to see every task from that day, with its distracted time and total time spent, plus your overall focus rate.
+
+![Analysis: daily records](screenshot/analysis1.png)
+
+#### Distracted time
+A bar chart compares how long you were distracted during each task, and TimeTrace points out the task where you get distracted the longest.
+
+![Analysis: distracted time](screenshot/analysis2.png)
+
+#### Time distribution
+A pie chart shows how your time was split across tasks. From here, **Ask AI** opens the AI chat.
+
+![Analysis: time distribution](screenshot/analysis3.png)
 
 ### AI Analysis
-Chat with an AI assistant about your tasks. It can:
+Chat with an AI assistant that has loaded your task data. It can:
 
 - Identify which tasks received too much time
 - Analyze why a task may have taken so long
 - Evaluate whether the time spent was reasonable
 - Give advice on how to improve time management and focus
+
+![AI chat](screenshot/ai-chat.png)
 
 AI analysis uses your own free Groq API key:
 
@@ -78,6 +83,8 @@ Press **Enter** in a field to save it. All settings are remembered between runs.
 - Check-in interval (minutes)
 - Sound effect volume (%)
 - Groq API key
+
+![Setting page](screenshot/setting.png)
 
 ## How It Works
 
