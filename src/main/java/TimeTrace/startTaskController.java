@@ -107,6 +107,7 @@ public class startTaskController {
 
             Stage widgetStage = new Stage();
             widgetStage.initStyle(StageStyle.UNDECORATED);
+            widgetStage.getIcons().add(new javafx.scene.image.Image(getClass().getResourceAsStream("/media/icon.png")));
             widgetStage.setScene(new Scene(root));
             widgetStage.setResizable(false); 
             widgetStage.show();

@@ -16,6 +16,7 @@ public class main extends Application {
         Scene scene = new Scene(root);
         primaryStage.setScene(scene);
         primaryStage.setTitle("Time Trace");
+        primaryStage.getIcons().add(new javafx.scene.image.Image(getClass().getResourceAsStream("/media/icon.png")));
         primaryStage.setResizable(false);
         primaryStage.show();
 

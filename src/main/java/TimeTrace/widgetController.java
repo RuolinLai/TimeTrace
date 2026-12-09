@@ -132,6 +132,7 @@ public class widgetController {
 
             Stage mainStage = new Stage();
             mainStage.setTitle("TimeTrace");
+            mainStage.getIcons().add(new javafx.scene.image.Image(getClass().getResourceAsStream("/media/icon.png")));
             mainStage.setScene(new Scene(root, 979, 639));
             mainStage.setResizable(false);
             mainStage.show();
